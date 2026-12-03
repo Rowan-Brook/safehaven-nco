@@ -749,3 +749,16 @@ main, header, footer {
     drop-shadow(0 14px 24px rgba(16, 185, 129, 0.40))
     drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
 }
+
+
+/* Safety fallback: ensure scrolled sections never remain permanently invisible */
+@keyframes safeRevealFallback {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.reveal-scroll {
+  animation: safeRevealFallback 0.5s var(--ease-ios-sheet) 0.9s forwards;
+}

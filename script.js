@@ -427,6 +427,16 @@ function closeLangPopover() {
   }
 }
 
+function revealVisibleElements() {
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  document.querySelectorAll(".reveal-scroll").forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 1.15 && rect.bottom > -120) {
+      el.classList.add("is-visible");
+    }
+  });
+}
+
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -434,13 +444,18 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+}, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
 
 function triggerScrollReveals() {
   document.querySelectorAll(".reveal-scroll").forEach(el => {
     revealObserver.observe(el);
   });
+  revealVisibleElements();
+  setTimeout(revealVisibleElements, 150);
 }
+
+window.addEventListener("scroll", revealVisibleElements, { passive: true });
+window.addEventListener("resize", revealVisibleElements, { passive: true });
 
 document.addEventListener("click", (e) => {
   const target = e.target;
