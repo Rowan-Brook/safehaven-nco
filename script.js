@@ -8,12 +8,8 @@ const LEGAL_DOCS_BY_LANG = {
   it: "https://drive.google.com/file/d/1q5roGNh6p8e7G80nIDAvGTwz3d2VXZtn/view?usp=drivesdk",
   zh: "https://drive.google.com/file/d/1K9bj2JOEW6XCMTHUxoIMlvFu5CshU4IX/view?usp=drivesdk",
   ar: "https://drive.google.com/file/d/1XOUtdz8jRmVZ3OXIl7opyDy30QuTJPMp/view?usp=drivesdk",
-  tr: "https://drive.google.com/file/d/1qdG3P9wANgeC269reSWnGoRz-RaPxcLo/view?usp=drivesdk",
+  tr: "https://drive.google.com/file/d/1qdG3P9wANgeC269reSWnGoRz-RaPxcLo/view?usp=drivesdk"
 };
-
-function getLegalDocUrl(langCode = currentLang) {
-  return LEGAL_DOCS_BY_LANG[langCode] || LEGAL_DOCS_BY_LANG.en;
-}
 
 const LANGUAGES = [
   { code: "en", label: "English (EN)", locale: "en-US", dir: "ltr" },
@@ -331,22 +327,20 @@ const TRANSLATIONS = {
   }
 };
 
-let currentLang = localStorage.getItem("site_lang") || "en";
-let currentTheme = localStorage.getItem("site_theme") || "dark";
+let currentLang = "en";
+let currentTheme = "dark";
 
-function getDict(langCode = currentLang) {
+try {
+  currentLang = localStorage.getItem("site_lang") || "en";
+  currentTheme = localStorage.getItem("site_theme") || "dark";
+} catch (e) {}
+
+function getDict(langCode) {
   return TRANSLATIONS[langCode] || TRANSLATIONS.en;
 }
 
-function renderLanguageOptions() {
-  const langMenu = document.getElementById("langMenu");
-  if (!langMenu) return;
-  langMenu.innerHTML = LANGUAGES.map(lang => `
-    <button type="button" data-lang="${lang.code}" class="lang-option w-full text-start px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 cursor-pointer ${lang.code === currentLang ? "font-semibold" : ""}" style="${lang.code === currentLang ? "background: var(--accent-soft); color: var(--accent);" : ""}">
-      <span>${lang.label}</span>
-      ${lang.code === currentLang ? "<span>✓</span>" : ""}
-    </button>
-  `).join("");
+function getLegalDocUrl(langCode) {
+  return LEGAL_DOCS_BY_LANG[langCode] || LEGAL_DOCS_BY_LANG.en;
 }
 
 function updateLocalizedDate() {
@@ -357,30 +351,39 @@ function updateLocalizedDate() {
   try {
     const weekday = new Intl.DateTimeFormat(langObj.locale, { weekday: "long" }).format(now);
     const monthDay = new Intl.DateTimeFormat(langObj.locale, { month: "long", day: "numeric" }).format(now);
-    liveDateEl.textContent = `${weekday.charAt(0).toUpperCase() + weekday.slice(1)},
-${monthDay.charAt(0).toUpperCase() + monthDay.slice(1)}`;
+    const wCap = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+    const mCap = monthDay.charAt(0).toUpperCase() + monthDay.slice(1);
+    liveDateEl.textContent = wCap + "\n" + mCap;
   } catch (e) {
-    liveDateEl.textContent = "Thursday,
-December 3";
+    liveDateEl.textContent = "Thursday\nDecember 3";
   }
 }
 
+function renderLanguageOptions() {
+  const langMenu = document.getElementById("langMenu");
+  if (!langMenu) return;
+  langMenu.innerHTML = LANGUAGES.map(lang => {
+    const active = lang.code === currentLang;
+    const activeStyle = active ? "background: var(--accent-soft); color: var(--accent);" : "";
+    return `<button type="button" data-lang="${lang.code}" class="lang-option w-full text-start px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 cursor-pointer ${active ? "font-semibold" : ""}" style="${activeStyle}"><span>${lang.label}</span>${active ? "<span>✓</span>" : ""}</button>`;
+  }).join("");
+}
+
 function setLanguage(langCode) {
-  if (!TRANSLATIONS[langCode]) langCode = "en";
-  currentLang = langCode;
-  try { localStorage.setItem("site_lang", langCode); } catch (e) {}
+  currentLang = TRANSLATIONS[langCode] ? langCode : "en";
+  try { localStorage.setItem("site_lang", currentLang); } catch (e) {}
 
-  const langObj = LANGUAGES.find(l => l.code === langCode) || LANGUAGES[0];
-  const dict = getDict(langCode);
+  const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+  const dict = getDict(currentLang);
 
-  document.documentElement.setAttribute("lang", langCode);
+  document.documentElement.setAttribute("lang", currentLang);
   document.documentElement.setAttribute("dir", langObj.dir);
 
   const legalPageLink = document.getElementById("legalPageLink");
-  if (legalPageLink) legalPageLink.href = getLegalDocUrl(langCode);
+  if (legalPageLink) legalPageLink.href = getLegalDocUrl(currentLang);
 
   const currentLangCode = document.getElementById("currentLangCode");
-  if (currentLangCode) currentLangCode.textContent = langCode.toUpperCase();
+  if (currentLangCode) currentLangCode.textContent = currentLang.toUpperCase();
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
@@ -390,8 +393,8 @@ function setLanguage(langCode) {
   const expDetailsBody = document.getElementById("expDetailsBody");
   const expDetailsLabel = document.getElementById("expDetailsLabel");
   if (expDetailsBody && expDetailsLabel) {
-    const isDetailsOpen = expDetailsBody.classList.contains("open");
-    expDetailsLabel.textContent = isDetailsOpen ? dict.hideDetails : dict.showDetails;
+    const isOpen = expDetailsBody.classList.contains("open");
+    expDetailsLabel.textContent = isOpen ? dict.hideDetails : dict.showDetails;
   }
 
   updateLocalizedDate();
@@ -419,118 +422,87 @@ function closeLangPopover() {
     langPopover.classList.remove("dropdown-visible");
     langPopover.classList.add("dropdown-hidden");
   }
-  if (langToggleBtn) {
-    langToggleBtn.setAttribute("aria-expanded", "false");
-  }
-  if (langChevron) {
-    langChevron.style.transform = "rotate(0deg)";
-  }
+  if (langToggleBtn) langToggleBtn.setAttribute("aria-expanded", "false");
+  if (langChevron) langChevron.style.transform = "rotate(0deg)";
 }
 
-function revealVisibleElements() {
-  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  document.querySelectorAll(".reveal-scroll").forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < vh * 1.15 && rect.bottom > -120) {
-      el.classList.add("is-visible");
+function initPage() {
+  setLanguage(currentLang);
+  setTheme(currentTheme);
+
+  document.addEventListener("click", (e) => {
+    const target = e.target;
+
+    if (target.closest("#themeToggleBtn")) {
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+      return;
     }
+
+    if (target.closest("#langToggleBtn")) {
+      e.stopPropagation();
+      const langPopover = document.getElementById("langPopover");
+      const langToggleBtn = document.getElementById("langToggleBtn");
+      const langChevron = document.getElementById("langChevron");
+      const isOpen = langPopover && langPopover.classList.contains("dropdown-visible");
+      closeLangPopover();
+      if (!isOpen && langPopover) {
+        langPopover.classList.remove("dropdown-hidden");
+        langPopover.classList.add("dropdown-visible");
+        if (langToggleBtn) langToggleBtn.setAttribute("aria-expanded", "true");
+        if (langChevron) langChevron.style.transform = "rotate(180deg)";
+      }
+      return;
+    }
+
+    const langOption = target.closest(".lang-option");
+    if (langOption) {
+      setLanguage(langOption.getAttribute("data-lang"));
+      closeLangPopover();
+      return;
+    }
+
+    const expToggle = target.closest("#expDetailsToggle");
+    if (expToggle) {
+      const expDetailsBody = document.getElementById("expDetailsBody");
+      const expDetailsChevron = document.getElementById("expDetailsChevron");
+      const expDetailsLabel = document.getElementById("expDetailsLabel");
+      if (expDetailsBody) {
+        const isOpen = expDetailsBody.classList.toggle("open");
+        expToggle.setAttribute("aria-expanded", String(isOpen));
+        if (expDetailsChevron) expDetailsChevron.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+        const dict = getDict(currentLang);
+        if (expDetailsLabel) expDetailsLabel.textContent = isOpen ? dict.hideDetails : dict.showDetails;
+      }
+      return;
+    }
+
+    if (!target.closest("#langDropdownWrap")) {
+      closeLangPopover();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLangPopover();
+  });
+
+  document.querySelectorAll(".card-3d").forEach(card => {
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = (x * 4).toFixed(2);
+      const rotateX = (-y * 4).toFixed(2);
+      card.style.transform = `translate3d(0, -6px, 14px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
   });
 }
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
-
-function triggerScrollReveals() {
-  document.querySelectorAll(".reveal-scroll").forEach(el => {
-    revealObserver.observe(el);
-  });
-  revealVisibleElements();
-  setTimeout(revealVisibleElements, 150);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPage);
+} else {
+  initPage();
 }
-
-window.addEventListener("scroll", revealVisibleElements, { passive: true });
-window.addEventListener("resize", revealVisibleElements, { passive: true });
-
-document.addEventListener("click", (e) => {
-  const target = e.target;
-
-  if (target.closest("#themeToggleBtn")) {
-    setTheme(currentTheme === "dark" ? "light" : "dark");
-    return;
-  }
-
-  if (target.closest("#langToggleBtn")) {
-    e.stopPropagation();
-    const langPopover = document.getElementById("langPopover");
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const langChevron = document.getElementById("langChevron");
-    const isOpen = langPopover && langPopover.classList.contains("dropdown-visible");
-    closeLangPopover();
-    if (!isOpen && langPopover) {
-      langPopover.classList.remove("dropdown-hidden");
-      langPopover.classList.add("dropdown-visible");
-      if (langToggleBtn) langToggleBtn.setAttribute("aria-expanded", "true");
-      if (langChevron) langChevron.style.transform = "rotate(180deg)";
-    }
-    return;
-  }
-
-  const langOption = target.closest(".lang-option");
-  if (langOption) {
-    setLanguage(langOption.getAttribute("data-lang"));
-    closeLangPopover();
-    return;
-  }
-
-  const expToggle = target.closest("#expDetailsToggle");
-  if (expToggle) {
-    const expDetailsBody = document.getElementById("expDetailsBody");
-    const expDetailsChevron = document.getElementById("expDetailsChevron");
-    const expDetailsLabel = document.getElementById("expDetailsLabel");
-    if (expDetailsBody) {
-      const isOpen = expDetailsBody.classList.toggle("open");
-      expToggle.setAttribute("aria-expanded", String(isOpen));
-      if (expDetailsChevron) expDetailsChevron.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
-      const dict = getDict(currentLang);
-      if (expDetailsLabel) expDetailsLabel.textContent = isOpen ? dict.hideDetails : dict.showDetails;
-    }
-    return;
-  }
-
-  if (!target.closest("#langDropdownWrap")) {
-    closeLangPopover();
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeLangPopover();
-  }
-});
-
-setLanguage(currentLang);
-setTheme(currentTheme);
-triggerScrollReveals();
-
-// Subtle 3D tilt interaction on cards for pointer devices
-document.querySelectorAll(".card-3d").forEach(card => {
-  card.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotateY = (x * 4).toFixed(2);
-    const rotateX = (-y * 4).toFixed(2);
-    card.style.transform = `translate3d(0, -6px, 14px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  });
-
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-  });
-});
