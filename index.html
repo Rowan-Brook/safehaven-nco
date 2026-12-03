@@ -24,17 +24,6 @@
       <!-- Left: Localized Date -->
       <div id="liveDate" class="text-xs sm:text-sm font-medium leading-tight whitespace-pre-line shrink-0" style="color: var(--accent);"></div>
 
-      <!-- Center: Sliding Pill Navigation (Desktop & Tablet) -->
-      <nav aria-label="Primary Navigation" class="hidden sm:flex items-center p-1 rounded-full nav-capsule-desktop relative">
-        <div class="nav-desktop-glider" aria-hidden="true"></div>
-        <button type="button" data-tab="about" class="tab-btn nav-pill-active relative z-10 px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide cursor-pointer" data-i18n="navAbout">
-          About
-        </button>
-        <button type="button" data-tab="project" class="tab-btn nav-pill-inactive relative z-10 px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide cursor-pointer" data-i18n="navProject">
-          Project
-        </button>
-      </nav>
-
       <!-- Right: Clean Controls (Theme Toggle + Language Switcher) -->
       <div class="flex items-center gap-2 shrink-0">
         <!-- When dark theme is active -> show sun icon (light mode icon). When light theme is active -> show moon icon (dark mode icon) -->
@@ -72,11 +61,11 @@
   </header>
 
   <!-- Main Container -->
-  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-8 pt-6 pb-28 sm:pb-16">
-    <!-- TAB 1: ABOUT -->
-    <main id="view-about" class="tab-view tab-view-active">
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-8 pt-6 pb-16">
+    <!-- ABOUT -->
+    <main id="view-about">
       <!-- Editorial Hero -->
-      <section class="min-h-[44vh] sm:min-h-[50vh] flex flex-col justify-center pt-4 pb-16 sm:pt-8 sm:pb-24">
+      <section class="min-h-[42vh] sm:min-h-[48vh] flex flex-col justify-center pt-4 pb-14 sm:pt-8 sm:pb-20">
         <div class="max-w-2xl">
           <h1 class="hero-title font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight reveal-on-load" style="--delay: 60ms;">
             <span data-i18n="heroTitle">Hi, I'm Nodirjon!</span>
@@ -84,19 +73,19 @@
           </h1>
 
           <p data-i18n="heroTagline" class="mt-5 text-lg sm:text-2xl font-semibold leading-snug hero-gradient-text reveal-on-load" style="--delay: 140ms;">
-            Allergic to chaos, addicted to figuring out how things actually work.
+            Drawn to the rhythm where order turns into chaos - and finding the quiet logic that brings it back.
           </p>
 
           <div class="mt-6 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
             <p data-i18n="heroLine1" class="reveal-on-load" style="--delay: 220ms;">
-              I tend to treat almost everything - from interstate freight compliance to early-stage social startups - like a puzzle that just needs cleaner logic.
+              I enjoy looking past the surface of complex systems, ideas, and people - tracing hidden patterns until noise settles into clarity.
             </p>
           </div>
         </div>
       </section>
 
       <!-- Main Information Bento Grid -->
-      <div class="space-y-8">
+      <div class="space-y-10">
         <!-- Row 1: Experience Card -->
         <section class="reveal-scroll">
           <div class="flex items-center justify-between mb-3.5">
@@ -133,15 +122,15 @@
           </article>
         </section>
 
-        <!-- Row 2: Education Timeline Bento (Academic Lyceum -> University) -->
+        <!-- Row 2: Education Timeline Stack (Academic Lyceum -> University) -->
         <section class="reveal-scroll">
           <div class="flex items-center justify-between mb-3.5">
             <h2 data-i18n="eduSectionTitle" class="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-tight">Education Path</h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 gap-5">
             <!-- Step 1: WIUT Academic Lyceum -->
-            <article class="surface-card card-3d card-glow-amber rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+            <article class="surface-card card-3d card-glow-amber rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3.5">
                   <span data-i18n="lyceumBadge" class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full badge-warm">Academic Lyceum</span>
@@ -160,7 +149,7 @@
             </article>
 
             <!-- Step 2: WIUT University -->
-            <article class="surface-card card-3d card-glow-indigo rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+            <article class="surface-card card-3d card-glow-indigo rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3.5">
                   <span data-i18n="eduBadge" class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full badge-secondary">University</span>
@@ -179,73 +168,35 @@
             </article>
           </div>
         </section>
-      </div>
-    </main>
 
-    <!-- TAB 2: PROJECT (Safe Haven) -->
-    <main id="view-project" class="tab-view hidden">
-      <!-- Project Hero -->
-      <section class="min-h-[46vh] sm:min-h-[50vh] flex flex-col justify-center pt-4 pb-16 sm:pt-8 sm:pb-24">
-        <div class="max-w-3xl">
-          <div class="flex items-center gap-4 sm:gap-5 reveal-on-load" style="--delay: 40ms;">
-            <img src="sh-logo-mark.png" alt="Safe Haven SH Logo" class="w-12 h-12 sm:w-16 sm:h-16 object-contain logo-mark-3d shrink-0" />
-            <h1 class="hero-title font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">Safe Haven</h1>
+        <!-- Row 3: Initiatives / Safe Haven Mention -->
+        <section class="reveal-scroll">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 data-i18n="initSectionTitle" class="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-tight">Initiatives</h2>
           </div>
-          <p data-i18n="projSubtitle" class="mt-4 text-base sm:text-xl font-semibold leading-snug hero-gradient-text">
-            Breaking systemic poverty through free applied IT education, psychological resilience, and an ethical self-sustaining model.
-          </p>
-          <p data-i18n="projHook" class="mt-6 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
-            Talent is universal, yet opportunity is not. Safe Haven removes financial, housing, and psychological barriers for motivated individuals facing severe socio-economic hardship - transforming them from vulnerable survivors into independent digital professionals who pay opportunity forward.
-          </p>
-        </div>
-      </section>
 
-      <div class="space-y-10">
-        <!-- 4 Pillars -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 reveal-scroll">
-          <article class="surface-card card-3d card-glow-emerald rounded-3xl p-6">
-            <h3 data-i18n="pillar1Title" class="font-serif-editorial text-lg font-bold">100% Barrier-Free Entry</h3>
-            <p data-i18n="pillar1Desc" class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">Zero upfront tuition. Covers living stipends, safe housing, meals, and certified psychological support.</p>
+          <article class="surface-card card-3d card-glow-emerald rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <img src="sh-logo-mark.png" alt="Safe Haven SH Logo" class="w-11 h-11 sm:w-12 sm:h-12 object-contain logo-mark-3d shrink-0 mt-0.5" />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold">Safe Haven</h3>
+                    <span data-i18n="initBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full badge-accent">Founder · Social Initiative</span>
+                  </div>
+                  <p data-i18n="initDesc" class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                    An early-stage non-commercial educational initiative focused on barrier-free applied IT training, psychological resilience, and an ethical self-sustaining support model.
+                  </p>
+                </div>
+              </div>
+              <span data-i18n="initStatus" class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-medium shrink-0 badge-warm">Dedicated Platform · In Progress</span>
+            </div>
           </article>
-          <article class="surface-card card-3d card-glow-amber rounded-3xl p-6">
-            <h3 data-i18n="pillar2Title" class="font-serif-editorial text-lg font-bold">The "6 + 2" Acceleration Track</h3>
-            <p data-i18n="pillar2Desc" class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">6 months of intensive applied IT, followed by 2 months building real commercial software products with mentorship.</p>
-          </article>
-          <article class="surface-card card-3d card-glow-indigo rounded-3xl p-6">
-            <h3 data-i18n="pillar3Title" class="font-serif-editorial text-lg font-bold">Ethical Recyclable ISA</h3>
-            <p data-i18n="pillar3Desc" class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">Graduates contribute 10% of salary ONLY after securing employment above $450/month with hardship freeze.</p>
-          </article>
-          <article class="surface-card card-3d card-glow-rose rounded-3xl p-6">
-            <h3 data-i18n="pillar4Title" class="font-serif-editorial text-lg font-bold">Intimate Mini-Cohorts</h3>
-            <p data-i18n="pillar4Desc" class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">Compact 10 - 12 student hubs targeting 80%+ placement with verified Behavioral &amp; Hard-Skills Profiles.</p>
-          </article>
-        </section>
-
-        <!-- CTA Actions -->
-        <section class="surface-card card-3d rounded-3xl p-6 sm:p-8 border reveal-scroll" style="border-color: var(--border-strong);">
-          <h2 data-i18n="ctaSectionTitle" class="font-serif-editorial text-2xl sm:text-3xl font-bold">Build Safe Haven With Us</h2>
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <button type="button" data-action="sponsor" class="action-cta-btn cta-primary rounded-2xl p-4 text-start cursor-pointer flex flex-col justify-between">
-              <div data-i18n="btnSponsor" class="font-bold text-sm sm:text-base">Become a Sponsor</div>
-              <div data-i18n="btnSponsorSub" class="text-xs opacity-90 mt-1">CSR, grants &amp; equipment partners</div>
-            </button>
-            <button type="button" data-action="donate" class="action-cta-btn pill-control rounded-2xl p-4 text-start cursor-pointer flex flex-col justify-between">
-              <div data-i18n="btnDonate" class="font-bold text-sm sm:text-base">Make a Donation</div>
-              <div data-i18n="btnDonateSub" class="text-xs mt-1" style="color: var(--text-muted);">Fund housing, meals &amp; laptops</div>
-            </button>
-            <button type="button" data-action="join" class="action-cta-btn pill-control rounded-2xl p-4 text-start cursor-pointer flex flex-col justify-between">
-              <div data-i18n="btnJoin" class="font-bold text-sm sm:text-base">Join the Team</div>
-              <div data-i18n="btnJoinSub" class="text-xs mt-1" style="color: var(--text-muted);">Mentors, educators &amp; psychologists</div>
-            </button>
-          </div>
-          <p data-i18n="projDisclaimerNote" class="mt-5 pt-4 border-t text-xs leading-relaxed" style="border-color: var(--border-subtle); color: var(--text-muted);">
-            Early-stage concept notice: Safe Haven parameters and support pathways are currently in active development and do not constitute a public offer.
-          </p>
         </section>
       </div>
     </main>
 
-    <!-- FOOTER: Icon-only Social Links + Email (swapped with Help) + Legal & Policies + Help -->
+    <!-- FOOTER: Icon-only Social Links + Email + Legal & Policies + Help -->
     <footer class="mt-20 pt-6 border-t space-y-4 text-xs reveal-scroll" style="border-color: var(--border-subtle); color: var(--text-muted);">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Social & Email Icons Only -->
@@ -285,7 +236,7 @@
             </svg>
           </a>
 
-          <!-- Work Email (Icon only, swapped into chip group) -->
+          <!-- Work Email -->
           <a href="mailto:ntolipov.work@gmail.com" aria-label="Email" title="ntolipov.work@gmail.com" class="footer-icon-chip footer-email-icon" style="color: var(--accent);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="3" />
@@ -294,7 +245,7 @@
           </a>
         </div>
 
-        <!-- Right side: Legal & Policies + Help (swapped from Email) -->
+        <!-- Right side: Legal & Policies + Help -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <a id="legalPageLink" href="https://drive.google.com/file/d/14VP51Jj712ht4Cb5mi_7Nr6xDlNuCAG8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" data-i18n="legalHubLink" class="footer-link font-medium">Legal &amp; Policies</a>
           <span aria-hidden="true" style="opacity: 0.4;">·</span>
@@ -304,35 +255,6 @@
 
       <div>© 2026 Nodirjon Tolipov - Rowan Brook</div>
     </footer>
-  </div>
-
-  <!-- Mobile Oval Capsule Navigation (for small screens) -->
-  <nav aria-label="Mobile Navigation" class="sm:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center p-1.5 rounded-full nav-oval-capsule shadow-2xl">
-    <div class="nav-oval-glider" aria-hidden="true"></div>
-    <button type="button" data-tab="about" class="tab-btn nav-oval-btn nav-pill-active relative z-10 px-6 py-2 rounded-full text-xs font-semibold tracking-wide cursor-pointer" data-i18n="navAbout">
-      About
-    </button>
-    <button type="button" data-tab="project" class="tab-btn nav-oval-btn nav-pill-inactive relative z-10 px-6 py-2 rounded-full text-xs font-semibold tracking-wide cursor-pointer" data-i18n="navProject">
-      Project
-    </button>
-  </nav>
-
-  <!-- iOS Spring Sheet Modal -->
-  <div id="connectModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-    <div class="modal-card surface-card w-full max-w-md rounded-3xl p-6 relative" style="background: var(--bg-elevated); border-color: var(--border-strong);">
-      <button type="button" id="closeModalBtn" aria-label="Close modal" class="pill-control absolute top-4 end-4 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-xs">✕</button>
-      <h3 id="modalTitle" class="font-serif-editorial text-xl font-bold">Become a Sponsor</h3>
-      <div class="mt-4 p-3 rounded-2xl flex items-center justify-between gap-2 border" style="background: var(--bg-page); border-color: var(--border-subtle);">
-        <span id="modalEmailText" class="text-xs sm:text-sm font-mono font-semibold select-all" style="color: var(--accent);">safehaven.nco@gmail.com</span>
-        <button type="button" id="copyEmailBtn" class="cta-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0"><span id="copyBtnText" data-i18n="copyEmail">Copy Email</span></button>
-      </div>
-      <div class="mt-3">
-        <textarea id="modalTemplate" rows="4" class="w-full rounded-2xl p-3 text-xs sm:text-sm border focus:outline-none transition-colors" style="background: var(--bg-page); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
-      </div>
-      <div class="mt-4 flex items-center justify-end gap-2.5">
-        <a id="openMailtoLink" href="mailto:safehaven.nco@gmail.com" class="cta-primary px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"><span id="openMailtoLabel" data-i18n="openMailApp">Open Mail App</span> ↗</a>
-      </div>
-    </div>
   </div>
 
   <script src="script.js"></script>

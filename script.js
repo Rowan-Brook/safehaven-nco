@@ -15,8 +15,6 @@ function getLegalDocUrl(langCode = currentLang) {
   return LEGAL_DOCS_BY_LANG[langCode] || LEGAL_DOCS_BY_LANG.en;
 }
 
-const CONTACT_EMAIL = "safehaven.nco@gmail.com";
-
 const LANGUAGES = [
   { code: "en", label: "English (EN)", locale: "en-US", dir: "ltr" },
   { code: "ru", label: "Русский (RU)", locale: "ru-RU", dir: "ltr" },
@@ -33,16 +31,10 @@ const LANGUAGES = [
 const TRANSLATIONS = {
   en: {
     legalHubLink: "Legal & Policies",
-    projDisclaimerNote: "Early-stage concept notice: Safe Haven parameters and support pathways are currently in active development and do not constitute a public offer.",
-    navAbout: "About",
-    navProject: "Project",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Tashkent · Building & questioning things",
     heroTitle: "Hi, I'm Nodirjon!",
-    heroTagline: "Allergic to chaos, addicted to figuring out how things actually work.",
-    heroLine1: "I tend to treat almost everything - from interstate freight compliance to early-stage social startups - like a puzzle that just needs cleaner logic.",
-    heroLine2: "This site started as a spontaneous “why not?”, and now serves as my personal lab for testing ideas, breaking layouts, and keeping track of what I build along the way.",
+    heroTagline: "Drawn to the rhythm where order turns into chaos - and finding the quiet logic that brings it back.",
+    heroLine1: "I enjoy looking past the surface of complex systems, ideas, and people - tracing hidden patterns until noise settles into clarity.",
     expSectionTitle: "What I've Been Doing",
     expTag: "Operations & Safety",
     expRoleTitle: "Road Transport Health and Safety Manager",
@@ -62,42 +54,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Westminster International University in Tashkent (WIUT)",
     eduDegree: "Business Administration & Analytical Systems - turning numbers, markets, and logic into practical decisions.",
     uniStep: "Current · Step 02",
-    projSubtitle: "Breaking systemic poverty through free applied IT education, psychological resilience, and an ethical self-sustaining model.",
-    projHook: "Talent is universal, yet opportunity is not. Safe Haven removes financial, housing, and psychological barriers for motivated individuals facing severe socio-economic hardship - transforming them from vulnerable survivors into independent digital professionals who pay opportunity forward.",
-    pillar1Title: "100% Barrier-Free Entry",
-    pillar1Desc: "Zero upfront tuition. Covers living stipends, safe housing, meals, and certified psychological support.",
-    pillar2Title: "The \"6 + 2\" Acceleration Track",
-    pillar2Desc: "6 months of intensive applied IT, followed by 2 months building real commercial software products with mentorship.",
-    pillar3Title: "Ethical Recyclable ISA",
-    pillar3Desc: "Graduates contribute 10% of salary ONLY after securing employment above $450/month with hardship freeze.",
-    pillar4Title: "Intimate Mini-Cohorts",
-    pillar4Desc: "Compact 10 - 12 student hubs targeting 80%+ placement with verified Behavioral & Hard-Skills Profiles.",
-    ctaSectionTitle: "Build Safe Haven With Us",
-    btnSponsor: "Become a Sponsor",
-    btnSponsorSub: "CSR, grants & equipment partners",
-    btnDonate: "Make a Donation",
-    btnDonateSub: "Fund housing, meals & laptops",
-    btnJoin: "Join the Team",
-    btnJoinSub: "Mentors, educators & psychologists",
-    copyEmail: "Copy Email",
-    copied: "Copied!",
-    openMailApp: "Open Mail App",
-    tplSponsor: "Hello Safe Haven Team,\n\nI would like to explore sponsoring Safe Haven and supporting its students.",
-    tplDonate: "Hello Safe Haven Team,\n\nI would like to make a donation to support student housing, meals, and equipment.",
-    tplJoin: "Hello Safe Haven Team,\n\nI would love to join the Safe Haven team as a mentor, educator, or specialist."
+    initSectionTitle: "Initiatives",
+    initBadge: "Founder · Social Initiative",
+    initDesc: "An early-stage non-commercial educational initiative focused on barrier-free applied IT training, psychological resilience, and an ethical self-sustaining support model.",
+    initStatus: "Dedicated Platform · In Progress"
   },
   ru: {
     legalHubLink: "Правовая информация и политики",
-    projDisclaimerNote: "Примечание о ранней стадии: параметры Safe Haven и форматы участия находятся в разработке и не являются публичной офертой.",
-    navAbout: "Обо мне",
-    navProject: "Проект",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Ташкент · Собираю смыслы и проверяю гипотезы",
     heroTitle: "Привет, я Нодиржон!",
-    heroTagline: "Аллергия на хаос и хронический интерес к тому, как всё устроено на самом деле.",
-    heroLine1: "Я смотрю почти на всё - от контроля безопасности грузоперевозок в США до архитектуры социальных проектов - как на головоломку, которой просто не хватает нормальной логики.",
-    heroLine2: "Этот сайт начался со спонтанного «а почему бы и нет?», а превратился в личную лабораторию, где можно тестировать идеи, ломать сетки и фиксировать свой путь.",
+    heroTagline: "Мне близок сам ритм перехода порядка в хаос - и поиск тихой логики, которая возвращает всё в систему.",
+    heroLine1: "Мне интересно заглядывать глубже поверхности сложных систем, идей и людей - распутывать скрытые связи, пока шум не складывается в ясность.",
     expSectionTitle: "Практика и дело",
     expTag: "Операции и безопасность",
     expRoleTitle: "Менеджер по безопасности дорожного транспорта",
@@ -117,42 +84,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Международный Вестминстерский университет в Ташкенте (WIUT)",
     eduDegree: "Бизнес-администрирование и аналитические системы - превращаю цифры, рынки и логику в рабочие решения.",
     uniStep: "Сейчас · Шаг 02",
-    projSubtitle: "Преодоление системной бедности через бесплатное прикладное IT-образование, психологическую опору и этичную самоокупаемую модель.",
-    projHook: "Талант есть у каждого, но возможности доступны не всем. Safe Haven снимает финансовые, жилищные и психологические барьеры для мотивированных людей в трудной жизненной ситуации, помогая им стать самостоятельными специалистами и передавать возможность дальше.",
-    pillar1Title: "100% бесплатный вход",
-    pillar1Desc: "Никакой платы за обучение. Покрывает жильё, питание, стипендию и работу с психологом.",
-    pillar2Title: "Акселератор «6 + 2»",
-    pillar2Desc: "6 месяцев интенсивного прикладного IT, затем 2 месяца создания реальных коммерческих продуктов.",
-    pillar3Title: "Этичный возвратный ISA",
-    pillar3Desc: "Выпускники отчисляют 10% дохода ТОЛЬКО после трудоустройства с зарплатой выше $450/мес.",
-    pillar4Title: "Камерные мини-группы",
-    pillar4Desc: "Компактные хабы по 10 - 12 студентов с целью 80%+ трудоустройства.",
-    ctaSectionTitle: "Развивайте Safe Haven вместе с нами",
-    btnSponsor: "Стать спонсором",
-    btnSponsorSub: "КСО, гранты и техническое партнёрство",
-    btnDonate: "Сделать пожертвование",
-    btnDonateSub: "Оплата жилья, питания и ноутбуков",
-    btnJoin: "Вступить в команду",
-    btnJoinSub: "Менторы, преподаватели и психологи",
-    copyEmail: "Копировать Email",
-    copied: "Скопировано!",
-    openMailApp: "Открыть почту",
-    tplSponsor: "Здравствуйте, команда Safe Haven!\n\nХотел(а) бы обсудить спонсорство и партнёрство с проектом Safe Haven.",
-    tplDonate: "Здравствуйте, команда Safe Haven!\n\nХотел(а) бы сделать пожертвование на жильё, питание и оборудование для студентов.",
-    tplJoin: "Здравствуйте, команда Safe Haven!\n\nХотел(а) бы присоединиться к команде проекта в качестве ментора, преподавателя или специалиста."
+    initSectionTitle: "Инициативы",
+    initBadge: "Основатель · Социальная инициатива",
+    initDesc: "Некоммерческая образовательная инициатива на ранней стадии: бесплатное прикладное IT-обучение, психологическая устойчивость и этичная самоокупаемая модель поддержки.",
+    initStatus: "Отдельная платформа · В работе"
   },
   uz: {
     legalHubLink: "Huquqiy ma’lumotlar va siyosatlar",
-    projDisclaimerNote: "Dastlabki bosqich eslatmasi: Safe Haven parametrlari va ishtirok etish shartlari ishlab chiqilmoqda va ommaviy oferta hisoblanmaydi.",
-    navAbout: "Men haqimda",
-    navProject: "Loyiha",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Toshkent · G‘oyalar va tizimlarni o‘rganaman",
     heroTitle: "Salom, men Nodirjonman!",
-    heroTagline: "Tartibsizlikka allergiyam bor, hamma narsa aslida qanday ishlashini tushunishga esa ishtiyoqim baland.",
-    heroLine1: "Men deyarli har bir narsaga - AQSh yuk tashish xavfsizligidan tortib ijtimoiy loyihalargacha - shunchaki toza mantiq kerak bo‘lgan boshqotirma sifatida qarayman.",
-    heroLine2: "Bu sayt shunchaki «nega endi yo‘q?» degan fikrdan boshlangan, hozir esa g‘oyalarni sinash va o‘z yo‘limni kuzatish laboratoriyasiga aylandi.",
+    heroTagline: "Tartibning tartibsizlikka aylanish ritmi va uni yana tizimga qaytaradigan sokin mantiqni topish menga yaqin.",
+    heroLine1: "Murakkab tizimlar, g‘oyalar va insonlarning tashqi ko‘rinishidan ichkariga qarash - shovqin tiniqlikka aylanguncha yashirin bog‘liqliklarni topish menga zavq beradi.",
     expSectionTitle: "Amaliy tajriba",
     expTag: "Operatsiyalar va xavfsizlik",
     expRoleTitle: "Avtotransport xavfsizligi va mehnat muhofazasi menejeri",
@@ -172,42 +114,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Toshkentdagi Xalqaro Vestminster Universiteti (WIUT)",
     eduDegree: "Biznes boshqaruvi va tahliliy tizimlar - raqamlar, bozorlar va mantiqni amaliy qarorlarga aylantirish.",
     uniStep: "Hozir · 02-qadam",
-    projSubtitle: "Bepul amaliy IT ta’limi va psixologik tayanch orqali tizimli qashshoqlikni yengish.",
-    projHook: "Iste’dod hammada bor, ammo imkoniyatlar teng emas. Safe Haven og‘ir vaziyatdagi insonlar uchun moliyaviy, uy-joy va psixologik to‘siqlarni olib tashlaydi.",
-    pillar1Title: "100% to‘siqsiz kirish",
-    pillar1Desc: "Boshlang‘ich to‘lovlarsiz ta’lim. Turar-joy, ovqatlanish va stipendiya qoplanadi.",
-    pillar2Title: "«6 + 2» tezlashtirilgan dasturi",
-    pillar2Desc: "6 oy amaliy IT, so‘ng 2 oy mentorlar bilan real mahsulotlar yaratish.",
-    pillar3Title: "Axloqiy aylanma ISA modeli",
-    pillar3Desc: "Bitiruvchilar $450/oydan yuqori ishga joylashgach daromadining 10% ini qaytaradi.",
-    pillar4Title: "Ixcham mini-guruhlar",
-    pillar4Desc: "80%+ ishga joylashish maqsadiga ega 10 - 12 talabalik markazlar.",
-    ctaSectionTitle: "Safe Haven loyihasini birga rivojlantiramiz",
-    btnSponsor: "Homiy bo‘lish",
-    btnSponsorSub: "KSM, grantlar va texnik hamkorlar",
-    btnDonate: "Xayriya qilish",
-    btnDonateSub: "Turar-joy, ovqat va noutbuklar uchun",
-    btnJoin: "Jamoaga qo‘shilish",
-    btnJoinSub: "Mentorlar, o‘qituvchilar va psixologlar",
-    copyEmail: "Emailni nusxalash",
-    copied: "Nusxalandi!",
-    openMailApp: "Pochta ilovasini ochish",
-    tplSponsor: "Assalomu alaykum, Safe Haven jamoasi!\n\nSafe Haven loyihasiga homiylik va hamkorlik qilish imkoniyatlarini muhokama qilmoqchiman.",
-    tplDonate: "Assalomu alaykum, Safe Haven jamoasi!\n\nTalabalar uchun turar-joy, ovqatlanish va jihozlarga xayriya qilmoqchiman.",
-    tplJoin: "Assalomu alaykum, Safe Haven jamoasi!\n\nLoyiha jamoasiga mentor, o‘qituvchi yoki mutaxassis sifatida qo‘shilmoqchiman."
+    initSectionTitle: "Tashabbuslar",
+    initBadge: "Asoschi · Ijtimoiy tashabbus",
+    initDesc: "Dastlabki bosqichdagi notijorat ta’lim tashabbusi: to‘siqsiz amaliy IT ta’limi, psixologik tayanch va axloqiy o‘zini-o‘zi qoplaydigan qo‘llab-quvvatlash modeli.",
+    initStatus: "Alohida platforma · Jarayonda"
   },
   es: {
     legalHubLink: "Información legal y políticas",
-    projDisclaimerNote: "Aviso de etapa inicial: los parámetros de Safe Haven están en desarrollo activo y no constituyen una oferta pública.",
-    navAbout: "Sobre mí",
-    navProject: "Proyecto",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Taskent · Construyendo y cuestionando cosas",
     heroTitle: "¡Hola, soy Nodirjon!",
-    heroTagline: "Alérgico al caos, adicto a descubrir cómo funcionan realmente las cosas.",
-    heroLine1: "Suelo tratar casi todo - desde el cumplimiento del transporte en EE. UU. hasta startups sociales - como un rompecabezas que solo necesita una lógica más limpia.",
-    heroLine2: "Este sitio nació de un espontáneo «¿por qué no?» y hoy funciona como mi laboratorio personal para probar ideas y experimentar con el diseño.",
+    heroTagline: "Me atrae el ritmo en el que el orden se vuelve caos - y encontrar la lógica serena que lo devuelve a su sitio.",
+    heroLine1: "Disfruto mirar más allá de la superficie de sistemas complejos, ideas y personas - siguiendo patrones ocultos hasta que el ruido se convierte en claridad.",
     expSectionTitle: "Lo que he estado haciendo",
     expTag: "Operaciones y Seguridad",
     expRoleTitle: "Gerente de Salud y Seguridad del Transporte Terrestre",
@@ -227,42 +144,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Universidad Internacional de Westminster en Taskent (WIUT)",
     eduDegree: "Administración de Empresas y Sistemas Analíticos - convirtiendo números, mercados y lógica en decisiones prácticas.",
     uniStep: "Actual · Paso 02",
-    projSubtitle: "Rompiendo la pobreza sistémica mediante educación práctica gratuita en TI, resiliencia psicológica y un modelo ético autosostenible.",
-    projHook: "El talento es universal, pero las oportunidades no. Safe Haven elimina las barreras financieras, de vivienda y psicológicas para personas motivadas que enfrentan dificultades socioeconómicas graves.",
-    pillar1Title: "Acceso 100% sin barreras",
-    pillar1Desc: "Sin matrícula inicial. Cubre estipendio para vivir, vivienda segura, comidas y apoyo psicológico certificado.",
-    pillar2Title: "Programa acelerado \"6 + 2\"",
-    pillar2Desc: "6 meses de TI práctica intensiva, seguidos de 2 meses creando productos de software comerciales reales con mentoría.",
-    pillar3Title: "ISA ético y reciclable",
-    pillar3Desc: "Los graduados aportan el 10% de su salario SOLO tras conseguir empleo por encima de $450/mes con pausa por dificultades.",
-    pillar4Title: "Mini-cohortes cercanas",
-    pillar4Desc: "Centros compactos de 10 - 12 estudiantes con objetivo de más del 80% de inserción laboral.",
-    ctaSectionTitle: "Construye Safe Haven con nosotros",
-    btnSponsor: "Ser patrocinador",
-    btnSponsorSub: "RSE, subvenciones y socios de equipamiento",
-    btnDonate: "Hacer una donación",
-    btnDonateSub: "Financia vivienda, comidas y portátiles",
-    btnJoin: "Unirse al equipo",
-    btnJoinSub: "Mentores, educadores y psicólogos",
-    copyEmail: "Copiar correo",
-    copied: "¡Copiado!",
-    openMailApp: "Abrir correo",
-    tplSponsor: "Hola equipo de Safe Haven,\n\nMe gustaría explorar opciones de patrocinio para Safe Haven y apoyar a sus estudiantes.",
-    tplDonate: "Hola equipo de Safe Haven,\n\nMe gustaría realizar una donación para apoyar la vivienda, alimentación y equipos de los estudiantes.",
-    tplJoin: "Hola equipo de Safe Haven,\n\nMe encantaría unirme al equipo de Safe Haven como mentor, educador o especialista."
+    initSectionTitle: "Iniciativas",
+    initBadge: "Fundador · Iniciativa Social",
+    initDesc: "Una iniciativa educativa sin fines de lucro en etapa inicial enfocada en formación práctica en TI sin barreras, resiliencia psicológica y un modelo ético autosostenible.",
+    initStatus: "Plataforma propia · En desarrollo"
   },
   fr: {
     legalHubLink: "Mentions légales et politiques",
-    projDisclaimerNote: "Note de phase initiale : les paramètres de Safe Haven sont en cours d’élaboration et ne constituent pas une offre publique.",
-    navAbout: "À propos",
-    navProject: "Projet",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Tachkent · Construire et questionner",
     heroTitle: "Bonjour, je suis Nodirjon !",
-    heroTagline: "Allergique au chaos, accro à l’idée de comprendre comment les choses fonctionnent vraiment.",
-    heroLine1: "J’aborde presque tout - de la conformité routière aux États-Unis aux projets sociaux - comme un puzzle qui demande juste une logique plus claire.",
-    heroLine2: "Ce site est né d’un spontané « pourquoi pas ? » et me sert aujourd’hui de laboratoire personnel pour tester des idées et faire évoluer le format.",
+    heroTagline: "Attiré par le rythme où l’ordre bascule dans le chaos - et par la logique discrète qui lui redonne forme.",
+    heroLine1: "J’aime regarder au-delà de la surface des systèmes complexes, des idées et des gens - suivre les fils cachés jusqu’à ce que le bruit devienne clarté.",
     expSectionTitle: "Ce que j'ai fait",
     expTag: "Opérations et Sécurité",
     expRoleTitle: "Responsable Santé et Sécurité du Transport Routier",
@@ -282,42 +174,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Université internationale de Westminster à Tachkent (WIUT)",
     eduDegree: "Administration des affaires et Systèmes analytiques - transformer les chiffres et la logique en décisions concrètes.",
     uniStep: "Actuel · Étape 02",
-    projSubtitle: "Briser la pauvreté systémique grâce à une formation informatique appliquée gratuite, un soutien psychologique et un modèle éthique durable.",
-    projHook: "Le talent est universel, mais les opportunités ne le sont pas. Safe Haven lève les obstacles financiers, de logement et psychologiques pour les personnes motivées en grande difficulté.",
-    pillar1Title: "Entrée 100 % sans barrière",
-    pillar1Desc: "Aucun frais initial. Couvre allocation de vie, logement sûr, repas et soutien psychologique certifié.",
-    pillar2Title: "Parcours accéléré \"6 + 2\"",
-    pillar2Desc: "6 mois d'informatique appliquée intensive, puis 2 mois de création de produits logiciels commerciaux avec mentorat.",
-    pillar3Title: "ISA éthique et solidaire",
-    pillar3Desc: "Les diplômés versent 10 % de leur salaire UNIQUEMENT après un emploi au-dessus de 450 $/mois avec gel en cas de difficulté.",
-    pillar4Title: "Petites cohortes dédiées",
-    pillar4Desc: "Groupes compacts de 10 à 12 étudiants visant 80 %+ d'insertion professionnelle.",
-    ctaSectionTitle: "Développez Safe Haven avec nous",
-    btnSponsor: "Devenir sponsor",
-    btnSponsorSub: "RSE, subventions et partenaires matériel",
-    btnDonate: "Faire un don",
-    btnDonateSub: "Financer logement, repas et ordinateurs",
-    btnJoin: "Rejoindre l'équipe",
-    btnJoinSub: "Mentors, formateurs et psychologues",
-    copyEmail: "Copier l'e-mail",
-    copied: "Copié !",
-    openMailApp: "Ouvrir la messagerie",
-    tplSponsor: "Bonjour l'équipe Safe Haven,\n\nJe souhaiterais échanger sur un parrainage ou partenariat avec Safe Haven.",
-    tplDonate: "Bonjour l'équipe Safe Haven,\n\nJe souhaite faire un don pour soutenir le logement, les repas et l'équipement des étudiants.",
-    tplJoin: "Bonjour l'équipe Safe Haven,\n\nJe souhaite rejoindre l'équipe Safe Haven en tant que mentor, formateur ou spécialiste."
+    initSectionTitle: "Initiatives",
+    initBadge: "Fondateur · Initiative Sociale",
+    initDesc: "Une initiative éducative à but non lucratif en phase de lancement dédiée à la formation IT appliquée sans barrière, au soutien psychologique et à un modèle éthique autonome.",
+    initStatus: "Plateforme dédiée · En cours"
   },
   de: {
     legalHubLink: "Rechtliches & Richtlinien",
-    projDisclaimerNote: "Hinweis zur Frühphase: Die Parameter von Safe Haven befinden sich in aktiver Entwicklung und stellen kein öffentliches Angebot dar.",
-    navAbout: "Über mich",
-    navProject: "Projekt",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Taschkent · Bauen & Hinterfragen",
     heroTitle: "Hallo, ich bin Nodirjon!",
-    heroTagline: "Allergisch gegen Chaos, süchtig danach herauszufinden, wie Dinge wirklich funktionieren.",
-    heroLine1: "Ich betrachte fast alles - von US-Transport-Compliance bis hin zu sozialen Projekten - wie ein Puzzle, das nur eine klarere Logik braucht.",
-    heroLine2: "Diese Seite begann als spontanes „Warum eigentlich nicht?“ und ist heute mein persönliches Labor für neue Ideen und Experimente.",
+    heroTagline: "Mich fasziniert der Rhythmus, in dem Ordnung ins Chaos kippt - und die stille Logik, die alles wieder zusammenführt.",
+    heroLine1: "Ich schaue gern hinter die Oberfläche komplexer Systeme, Ideen und Menschen - und verfolge verborgene Muster, bis aus Rauschen Klarheit wird.",
     expSectionTitle: "Was ich bisher gemacht habe",
     expTag: "Betrieb & Sicherheit",
     expRoleTitle: "Manager für Gesundheit und Sicherheit im Straßentransport",
@@ -337,42 +204,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Westminster International University in Taschkent (WIUT)",
     eduDegree: "Betriebswirtschaft & Analytische Systeme - Zahlen, Märkte und Logik in praktische Entscheidungen übersetzen.",
     uniStep: "Aktuell · Schritt 02",
-    projSubtitle: "Systemische Armut durch kostenlose praxisnahe IT-Bildung, psychologische Resilienz und ein faires, tragfähiges Modell überwinden.",
-    projHook: "Talent ist weltweit verteilt, Chancen jedoch nicht. Safe Haven baut finanzielle, wohnliche und psychologische Hürden für motivierte Menschen in schwierigen Lebenslagen ab.",
-    pillar1Title: "100 % barrierefreier Zugang",
-    pillar1Desc: "Keine Vorkosten. Deckt Lebensunterhalt, sichere Unterkunft, Verpflegung und psychologische Begleitung.",
-    pillar2Title: "Das \"6 + 2\"-Beschleunigungsprogramm",
-    pillar2Desc: "6 Monate intensive angewandte IT, gefolgt von 2 Monaten Entwicklung echter kommerzieller Software mit Mentoring.",
-    pillar3Title: "Faires, umlaufendes ISA-Modell",
-    pillar3Desc: "Absolventen zahlen 10 % des Einkommens NUR bei einem Gehalt über 450 $/Monat mit Härtefallregelung.",
-    pillar4Title: "Kleine Lernkohorten",
-    pillar4Desc: "Kompakte Gruppen mit 10 - 12 Teilnehmenden und dem Ziel von über 80 % Vermittlung.",
-    ctaSectionTitle: "Gestalten Sie Safe Haven mit uns",
-    btnSponsor: "Sponsor werden",
-    btnSponsorSub: "CSR, Fördermittel & Hardware-Partner",
-    btnDonate: "Spenden",
-    btnDonateSub: "Unterkunft, Verpflegung & Laptops fördern",
-    btnJoin: "Team beitreten",
-    btnJoinSub: "Mentorinnen/Mentoren, Lehrkräfte & Psychologen",
-    copyEmail: "E-Mail kopieren",
-    copied: "Kopiert!",
-    openMailApp: "E-Mail-App öffnen",
-    tplSponsor: "Hallo Safe-Haven-Team,\n\ngerne möchte ich Möglichkeiten für Sponsoring und Partnerschaft mit Safe Haven besprechen.",
-    tplDonate: "Hallo Safe-Haven-Team,\n\nich möchte eine Spende für Unterkunft, Verpflegung und Ausstattung der Teilnehmenden leisten.",
-    tplJoin: "Hallo Safe-Haven-Team,\n\nich möchte das Safe-Haven-Team als Mentor/in, Lehrkraft oder Fachkraft unterstützen."
+    initSectionTitle: "Initiativen",
+    initBadge: "Gründer · Soziale Initiative",
+    initDesc: "Eine gemeinnützige Bildungsinitiative im Aufbau für barrierefreie praxisnahe IT-Ausbildung, psychologische Stärke und ein faires, selbsttragendes Modell.",
+    initStatus: "Eigene Plattform · In Arbeit"
   },
   it: {
     legalHubLink: "Note legali e policy",
-    projDisclaimerNote: "Nota sulla fase iniziale: i parametri di Safe Haven sono in fase di sviluppo attivo e non costituiscono un’offerta pubblica.",
-    navAbout: "Chi sono",
-    navProject: "Progetto",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Tashkent · Costruisco e metto in discussione",
     heroTitle: "Ciao, sono Nodirjon!",
-    heroTagline: "Allergico al caos, dipendente dal capire come funzionano davvero le cose.",
-    heroLine1: "Tratto quasi tutto - dalla conformità dei trasporti negli Stati Uniti ai progetti sociali - come un puzzle che ha solo bisogno di una logica più pulita.",
-    heroLine2: "Questo sito è nato da uno spontaneo «perché no?» ed è diventato il mio laboratorio personale per sperimentare idee e formati.",
+    heroTagline: "Attratto dal ritmo in cui l’ordine diventa caos - e dalla logica silenziosa che lo riporta in equilibrio.",
+    heroLine1: "Mi piace guardare oltre la superficie di sistemi complessi, idee e persone - seguendo trame nascoste finché il rumore non diventa chiarezza.",
     expSectionTitle: "Cosa ho fatto finora",
     expTag: "Operazioni e Sicurezza",
     expRoleTitle: "Responsabile Salute e Sicurezza del Trasporto Stradale",
@@ -392,42 +234,17 @@ const TRANSLATIONS = {
     eduUniTitle: "Westminster International University di Tashkent (WIUT)",
     eduDegree: "Economia Aziendale e Sistemi Analitici - trasformare numeri, mercati e logica in decisioni concrete.",
     uniStep: "Attuale · Fase 02",
-    projSubtitle: "Superare la povertà sistemica attraverso formazione IT pratica gratuita, resilienza psicologica e un modello etico autosufficiente.",
-    projHook: "Il talento è universale, ma le opportunità non lo sono. Safe Haven rimuove barriere economiche, abitative e psicologiche per persone motivate in grave difficoltà.",
-    pillar1Title: "Accesso 100% senza barriere",
-    pillar1Desc: "Nessuna retta iniziale. Copre indennità di sussistenza, alloggio sicuro, pasti e supporto psicologico.",
-    pillar2Title: "Percorso accelerato \"6 + 2\"",
-    pillar2Desc: "6 mesi di informatica applicata intensiva, seguiti da 2 mesi di sviluppo di prodotti software reali con mentoring.",
-    pillar3Title: "ISA etico e circolare",
-    pillar3Desc: "I diplomati versano il 10% dello stipendio SOLO dopo aver ottenuto un impiego sopra i $450/mese con tutela nei momenti difficili.",
-    pillar4Title: "Piccole coorti dedicate",
-    pillar4Desc: "Hub compatti da 10 - 12 studenti con obiettivo oltre l'80% di inserimento lavorativo.",
-    ctaSectionTitle: "Costruisci Safe Haven insieme a noi",
-    btnSponsor: "Diventa sponsor",
-    btnSponsorSub: "CSR, grant e partner per attrezzature",
-    btnDonate: "Fai una donazione",
-    btnDonateSub: "Sostieni alloggio, pasti e laptop",
-    btnJoin: "Unisciti al team",
-    btnJoinSub: "Mentor, docenti e psicologi",
-    copyEmail: "Copia email",
-    copied: "Copiato!",
-    openMailApp: "Apri app email",
-    tplSponsor: "Ciao team di Safe Haven,\n\nvorrei valutare una sponsorizzazione o collaborazione per sostenere gli studenti di Safe Haven.",
-    tplDonate: "Ciao team di Safe Haven,\n\nvorrei effettuare una donazione per sostenere alloggio, pasti e attrezzature degli studenti.",
-    tplJoin: "Ciao team di Safe Haven,\n\nmi piacerebbe unirmi al team di Safe Haven come mentor, docente o specialista."
+    initSectionTitle: "Iniziative",
+    initBadge: "Fondatore · Iniziativa Sociale",
+    initDesc: "Un'iniziativa educativa non profit in fase iniziale dedicata alla formazione IT pratica senza barriere, alla resilienza psicologica e a un modello etico autosufficiente.",
+    initStatus: "Piattaforma dedicata · In corso"
   },
   zh: {
     legalHubLink: "法律声明与政策",
-    projDisclaimerNote: "早期概念说明：Safe Haven 的具体参数与参与方式仍在持续完善中，不构成公开要约。",
-    navAbout: "关于我",
-    navProject: "项目",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "塔什干 · 构建与探索事物本质",
     heroTitle: "你好，我是 Nodirjon！",
-    heroTagline: "对混乱过敏，却对搞清楚事物底层运转逻辑有着重度瘾头。",
-    heroLine1: "我习惯把几乎所有事情 -  - 从美国州际货运安全合规到早期社会企业构想 -  - 都当作一道只需要更清晰逻辑的谜题。",
-    heroLine2: "这个网站源于一个随性的“为什么不试试呢？”，如今成了我测试想法、折腾界面和记录成长的个人实验室。",
+    heroTagline: "我着迷于秩序滑向混沌的节律 - 也享受寻找那条让一切重归清晰的安静逻辑。",
+    heroLine1: "我喜欢透过复杂系统、想法与人的表象向内观察 - 顺着隐藏的脉络梳理，直到喧嚣沉淀为澄明。",
     expSectionTitle: "实践经历",
     expTag: "运营与安全",
     expRoleTitle: "道路运输健康与安全经理",
@@ -447,42 +264,17 @@ const TRANSLATIONS = {
     eduUniTitle: "塔什干威斯敏斯特国际大学（WIUT）",
     eduDegree: "工商管理与分析系统 - 把数据、市场规律与逻辑转化为务实决策。",
     uniStep: "当前 · 第二站",
-    projSubtitle: "通过免费实用 IT 教育、心理韧性支持与可持续的伦理模式，打破系统性贫困。",
-    projHook: "天赋普遍存在，但机会并不均等。Safe Haven 为面临严重困境且充满动力的人移除经济、住房与心理障碍，助力他们成长为独立的数字专业人才。",
-    pillar1Title: "100% 零门槛入学",
-    pillar1Desc: "零前期学费。提供生活津贴、安全住所、餐饮及专业心理支持。",
-    pillar2Title: "“6 + 2”加速培养计划",
-    pillar2Desc: "6个月高强度实用 IT 训练，随后2个月在导师指导下开发真实商业软件产品。",
-    pillar3Title: "循环伦理 ISA 机制",
-    pillar3Desc: "毕业生仅在月收入超过 $450 后按薪资的 10% 回馈，遇困难可暂停。",
-    pillar4Title: "精简小班队列",
-    pillar4Desc: "10 - 12 人的紧凑学习中心，就业目标超过 80%。",
-    ctaSectionTitle: "与我们共同建设 Safe Haven",
-    btnSponsor: "成为赞助方",
-    btnSponsorSub: "企业社会责任、资助与设备合作伙伴",
-    btnDonate: "进行捐赠",
-    btnDonateSub: "资助住宿、餐饮与笔记本电脑",
-    btnJoin: "加入团队",
-    btnJoinSub: "导师、讲师与心理咨询师",
-    copyEmail: "复制邮箱",
-    copied: "已复制！",
-    openMailApp: "打开邮件应用",
-    tplSponsor: "你好 Safe Haven 团队：\n\n我希望探讨赞助 Safe Haven 并支持学员发展的合作方式。",
-    tplDonate: "你好 Safe Haven 团队：\n\n我希望捐助支持学员的住宿、餐饮与学习设备。",
-    tplJoin: "你好 Safe Haven 团队：\n\n我希望作为导师、讲师或专业人员加入 Safe Haven 团队。"
+    initSectionTitle: "社会与独立项目",
+    initBadge: "发起人 · 社会公益倡议",
+    initDesc: "一个处于早期阶段的非营利教育项目，致力于提供零门槛实用 IT 培训、心理支持以及可持续的伦理自循环机制。",
+    initStatus: "独立平台 · 建设中"
   },
   ar: {
     legalHubLink: "المعلومات القانونية والسياسات",
-    projDisclaimerNote: "تنويه المرحلة المبكرة: معايير Safe Haven ومسارات الدعم قيد التطوير النشط ولا تُعد عرضًا عامًا ملزمًا.",
-    navAbout: "نبذة عني",
-    navProject: "المشروع",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "طشقند · أبني وأستكشف كيف تعمل الأشياء",
     heroTitle: "مرحبًا، أنا نوديرجون!",
-    heroTagline: "لديّ حساسية من الفوضى، وشغف دائم بفهم كيف تعمل الأشياء فعلًا.",
-    heroLine1: "أتعامل مع كل شيء تقريبًا - من الامتثال لسلامة النقل في الولايات المتحدة إلى المبادرات الاجتماعية - كأحجية تحتاج فقط إلى منطق أوضح.",
-    heroLine2: "بدأ هذا الموقع بفكرة عفوية «لِمَ لا؟»، وتحول اليوم إلى مختبري الشخصي لتجربة الأفكار وتطوير المسار.",
+    heroTagline: "يشدّني ذلك الإيقاع الذي يتحوّل فيه النظام إلى فوضى - والبحث عن المنطق الهادئ الذي يعيده إلى توازنه.",
+    heroLine1: "أستمتع بالنظر إلى ما وراء سطح الأنظمة المعقدة والأفكار والناس - وتتبع الخيوط الخفية حتى يهدأ الضجيج ويتحول إلى وضوح.",
     expSectionTitle: "ما الذي كنت أعمل عليه",
     expTag: "العمليات والسلامة",
     expRoleTitle: "مدير الصحة والسلامة للنقل البري",
@@ -502,42 +294,17 @@ const TRANSLATIONS = {
     eduUniTitle: "جامعة وستمنستر الدولية في طشقند (WIUT)",
     eduDegree: "إدارة الأعمال والأنظمة التحليلية - تحويل الأرقام والأسواق والمنطق إلى قرارات عملية.",
     uniStep: "الحالي · المرحلة 02",
-    projSubtitle: "كسر الفقر الممنهج عبر تعليم تقني تطبيقي مجاني ودعم نفسي ونموذج أخلاقي مستدام.",
-    projHook: "الموهبة عالمية لكن الفرص ليست كذلك. يزيل Safe Haven الحواجز المالية والسكنية والنفسية أمام الطموحين في الظروف الصعبة ليصبحوا محترفين رقميين مستقلين.",
-    pillar1Title: "دخول ميسّر بالكامل 100%",
-    pillar1Desc: "بدون رسوم مسبقة. يشمل بدل المعيشة والسكن الآمن والوجبات والدعم النفسي المعتمد.",
-    pillar2Title: "مسار التسريع «6 + 2»",
-    pillar2Desc: "6 أشهر من التدريب التقني المكثف تليها شهران لبناء منتجات برمجية تجارية حقيقية بإشراف مرشدين.",
-    pillar3Title: "اتفاقية ISA أخلاقية متجددة",
-    pillar3Desc: "يساهم الخريجون بنسبة 10% من الراتب فقط بعد الحصول على وظيفة تتجاوز 450$ شهريًا مع مراعاة الظروف الصعبة.",
-    pillar4Title: "مجموعات مصغّرة متابعة",
-    pillar4Desc: "مراكز مدمجة من 10 - 12 طالبًا تستهدف توظيفًا يتجاوز 80%.",
-    ctaSectionTitle: "ابنِ Safe Haven معنا",
-    btnSponsor: "كن راعيًا",
-    btnSponsorSub: "المسؤولية المجتمعية والمنح وشركاء التجهيز",
-    btnDonate: "تبرع الآن",
-    btnDonateSub: "دعم السكن والوجبات وأجهزة الحاسوب",
-    btnJoin: "انضم إلى الفريق",
-    btnJoinSub: "مرشدون ومعلمون وأخصائيون نفسيون",
-    copyEmail: "نسخ البريد",
-    copied: "تم النسخ!",
-    openMailApp: "فتح تطبيق البريد",
-    tplSponsor: "مرحبًا فريق Safe Haven،\n\nأود مناقشة إمكانية رعاية Safe Haven ودعم طلابه.",
-    tplDonate: "مرحبًا فريق Safe Haven،\n\nأود تقديم تبرع لدعم سكن الطلاب ووجباتهم وتجهيزاتهم.",
-    tplJoin: "مرحبًا فريق Safe Haven،\n\nيسعدني الانضمام إلى فريق Safe Haven كمرشد أو معلم أو متخصص."
+    initSectionTitle: "المبادرات",
+    initBadge: "مؤسس · مبادرة اجتماعية",
+    initDesc: "مبادرة تعليمية غير ربحية في مراحلها الأولى تركز على التدريب التقني التطبيقي دون عوائق، والدعم النفسي، ونموذج استدامة أخلاقي.",
+    initStatus: "منصة مستقلة · قيد التطوير"
   },
   tr: {
     legalHubLink: "Yasal Bilgiler ve Politikalar",
-    projDisclaimerNote: "Erken aşama bildirimi: Safe Haven parametreleri ve destek modelleri geliştirme aşamasındadır ve halka açık bağlayıcı bir teklif niteliği taşımaz.",
-    navAbout: "Hakkımda",
-    navProject: "Proje",
-    footerEmail: "Email",
     footerHelp: "Help",
-    heroBadge: "Taşkent · İnşa ediyor ve sorguluyorum",
     heroTitle: "Merhaba, ben Nodirjon!",
-    heroTagline: "Kaosa alerjim var, şeylerin gerçekte nasıl çalıştığını çözmeye ise bağımlıyım.",
-    heroLine1: "ABD lojistik güvenliğinden sosyal girişim mimarisine kadar neredeyse her şeye, sadece daha temiz bir mantığa ihtiyaç duyan bir bulmaca gibi bakıyorum.",
-    heroLine2: "Bu site spontane bir «neden olmasın?» ile başladı; şimdi fikirleri test ettiğim ve yolculuğumu kaydettiğim kişisel laboratuvarım.",
+    heroTagline: "Düzenin kaosa dönüştüğü o ritim - ve her şeyi yeniden yerine oturtan sakin mantığı bulmak bana yakın geliyor.",
+    heroLine1: "Karmaşık sistemlerin, fikirlerin ve insanların yüzeyinin ötesine bakmayı - gürültü berraklığa dönüşene dek gizli örüntüleri izlemeyi seviyorum.",
     expSectionTitle: "Neler Yaptım",
     expTag: "Operasyon ve Güvenlik",
     expRoleTitle: "Karayolu Taşımacılığı Sağlık ve Güvenlik Müdürü",
@@ -557,64 +324,18 @@ const TRANSLATIONS = {
     eduUniTitle: "Taşkent Westminster Uluslararası Üniversitesi (WIUT)",
     eduDegree: "İşletme Yönetimi ve Analitik Sistemler - sayıları, piyasaları ve mantığı pratik kararlara dönüştürmek.",
     uniStep: "Güncel · Adım 02",
-    projSubtitle: "Ücretsiz uygulamalı BT eğitimi, psikolojik dayanıklılık ve sürdürülebilir etik modelle yapısal yoksulluğu aşmak.",
-    projHook: "Yetenek evrenseldir ancak fırsatlar eşit değildir. Safe Haven, zorlu sosyoekonomik koşullardaki motive bireylerin finansal, barınma ve psikolojik engellerini kaldırır.",
-    pillar1Title: "%100 Engelsiz Giriş",
-    pillar1Desc: "Ön ödeme yoktur. Yaşam desteği, güvenli barınma, yemek ve sertifikalı psikolojik destek sağlanır.",
-    pillar2Title: "“6 + 2” Hızlandırma Programı",
-    pillar2Desc: "6 aylık yoğun uygulamalı BT eğitimi ve ardından mentorluk eşliğinde 2 ay gerçek ticari yazılım üretimi.",
-    pillar3Title: "Etik Dönüşümlü ISA Modeli",
-    pillar3Desc: "Mezunlar yalnızca aylık $450 üzeri gelir elde ettikten sonra maaşlarının %10'unu katkı olarak sunar.",
-    pillar4Title: "Küçük Odaklı Kohortlar",
-    pillar4Desc: "%80 üzeri yerleştirme hedefiyle 10 - 12 kişilik kompakt öğrenme merkezleri.",
-    ctaSectionTitle: "Safe Haven'ı Birlikte Kuralım",
-    btnSponsor: "Sponsor Ol",
-    btnSponsorSub: "KSS, hibeler ve donanım ortakları",
-    btnDonate: "Bağış Yap",
-    btnDonateSub: "Barınma, yemek ve dizüstü bilgisayar desteği",
-    btnJoin: "Ekibe Katıl",
-    btnJoinSub: "Mentorlar, eğitmenler ve psikologlar",
-    copyEmail: "E-postayı Kopyala",
-    copied: "Kopyalandı!",
-    openMailApp: "E-posta Uygulamasını Aç",
-    tplSponsor: "Merhaba Safe Haven Ekibi,\n\nSafe Haven'a sponsorluk ve öğrencilere destek olanaklarını görüşmek isterim.",
-    tplDonate: "Merhaba Safe Haven Ekibi,\n\nÖğrencilerin barınma, yemek ve ekipman ihtiyaçlarına bağışta bulunmak isterim.",
-    tplJoin: "Merhaba Safe Haven Ekibi,\n\nSafe Haven ekibine mentor, eğitmen veya uzman olarak katılmak isterim."
+    initSectionTitle: "Girişimler",
+    initBadge: "Kurucu · Sosyal Girişim",
+    initDesc: "Erken aşamadaki kâr amacı gütmeyen bir eğitim girişimi: engelsiz uygulamalı BT eğitimi, psikolojik dayanıklılık ve etik, kendi kendini sürdüren destek modeli.",
+    initStatus: "Ayrı platform · Hazırlanıyor"
   }
 };
 
 let currentLang = localStorage.getItem("site_lang") || "en";
 let currentTheme = localStorage.getItem("site_theme") || "dark";
-let activeTab = "about";
-let activeModalAction = "sponsor";
-let copyResetTimer = null;
 
 function getDict(langCode = currentLang) {
   return TRANSLATIONS[langCode] || TRANSLATIONS.en;
-}
-
-function getTemplateForAction(actionType, langCode = currentLang) {
-  const dict = getDict(langCode);
-  if (actionType === "donate") return dict.tplDonate;
-  if (actionType === "join") return dict.tplJoin;
-  return dict.tplSponsor;
-}
-
-function getTitleForAction(actionType, langCode = currentLang) {
-  const dict = getDict(langCode);
-  if (actionType === "donate") return dict.btnDonate;
-  if (actionType === "join") return dict.btnJoin;
-  return dict.btnSponsor;
-}
-
-function syncMailtoLink() {
-  const openMailtoLink = document.getElementById("openMailtoLink");
-  const modalTemplate = document.getElementById("modalTemplate");
-  const modalTitle = document.getElementById("modalTitle");
-  if (!openMailtoLink || !modalTemplate) return;
-  const subject = encodeURIComponent(`${modalTitle ? modalTitle.textContent.trim() : "Safe Haven"} - Safe Haven`);
-  const body = encodeURIComponent(modalTemplate.value);
-  openMailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 function renderLanguageOptions() {
@@ -636,28 +357,12 @@ function updateLocalizedDate() {
   try {
     const weekday = new Intl.DateTimeFormat(langObj.locale, { weekday: "long" }).format(now);
     const monthDay = new Intl.DateTimeFormat(langObj.locale, { month: "long", day: "numeric" }).format(now);
-    liveDateEl.textContent = `${weekday.charAt(0).toUpperCase() + weekday.slice(1)},\n${monthDay.charAt(0).toUpperCase() + monthDay.slice(1)}`;
+    liveDateEl.textContent = `${weekday.charAt(0).toUpperCase() + weekday.slice(1)},
+${monthDay.charAt(0).toUpperCase() + monthDay.slice(1)}`;
   } catch (e) {
-    liveDateEl.textContent = "Monday,\nNovember 23";
+    liveDateEl.textContent = "Thursday,
+December 3";
   }
-}
-
-function updateNavGlider() {
-  document.querySelectorAll("nav").forEach(nav => {
-    const desktopGlider = nav.querySelector(".nav-desktop-glider");
-    const ovalGlider = nav.querySelector(".nav-oval-glider");
-    const activeBtn = nav.querySelector(`.tab-btn[data-tab="${activeTab}"]`);
-    if (!activeBtn || activeBtn.offsetWidth === 0) return;
-
-    if (desktopGlider) {
-      desktopGlider.style.width = `${activeBtn.offsetWidth}px`;
-      desktopGlider.style.transform = `translate3d(${activeBtn.offsetLeft - 4}px, 0, 0)`;
-    }
-    if (ovalGlider) {
-      ovalGlider.style.width = `${activeBtn.offsetWidth}px`;
-      ovalGlider.style.transform = `translate3d(${activeBtn.offsetLeft - 6}px, 0, 0)`;
-    }
-  });
 }
 
 function setLanguage(langCode) {
@@ -689,18 +394,8 @@ function setLanguage(langCode) {
     expDetailsLabel.textContent = isDetailsOpen ? dict.hideDetails : dict.showDetails;
   }
 
-  const connectModal = document.getElementById("connectModal");
-  if (connectModal && connectModal.classList.contains("open")) {
-    const modalTitle = document.getElementById("modalTitle");
-    const modalTemplate = document.getElementById("modalTemplate");
-    if (modalTitle) modalTitle.textContent = getTitleForAction(activeModalAction, langCode);
-    if (modalTemplate) modalTemplate.value = getTemplateForAction(activeModalAction, langCode);
-    syncMailtoLink();
-  }
-
   updateLocalizedDate();
   renderLanguageOptions();
-  requestAnimationFrame(updateNavGlider);
 }
 
 function setTheme(theme) {
@@ -711,50 +406,9 @@ function setTheme(theme) {
   const sunIcon = document.getElementById("themeIconSun");
   const moonIcon = document.getElementById("themeIconMoon");
   if (sunIcon && moonIcon) {
-    // Dark theme active -> show Sun icon (switch to light)
-    // Light theme active -> show Moon icon (switch to dark)
     sunIcon.classList.toggle("hidden", currentTheme === "light");
     moonIcon.classList.toggle("hidden", currentTheme === "dark");
   }
-}
-
-function switchTab(tabName) {
-  if (!tabName || tabName === activeTab) return;
-  activeTab = tabName;
-
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    const isTarget = btn.getAttribute("data-tab") === tabName;
-    btn.classList.toggle("nav-pill-active", isTarget);
-    btn.classList.toggle("nav-pill-inactive", !isTarget);
-  });
-  updateNavGlider();
-
-  const aboutView = document.getElementById("view-about");
-  const projectView = document.getElementById("view-project");
-  const incomingView = tabName === "about" ? aboutView : projectView;
-  const outgoingView = tabName === "about" ? projectView : aboutView;
-
-  if (outgoingView && incomingView) {
-    outgoingView.classList.remove("tab-view-active");
-    outgoingView.classList.add("tab-view-entering");
-
-    setTimeout(() => {
-      outgoingView.classList.add("hidden");
-      outgoingView.classList.remove("tab-view-entering");
-
-      incomingView.classList.remove("hidden");
-      incomingView.classList.add("tab-view-entering");
-      void incomingView.offsetWidth;
-
-      requestAnimationFrame(() => {
-        incomingView.classList.remove("tab-view-entering");
-        incomingView.classList.add("tab-view-active");
-        triggerScrollReveals();
-      });
-    }, 220);
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function closeLangPopover() {
@@ -773,48 +427,6 @@ function closeLangPopover() {
   }
 }
 
-async function copyTextToClipboard(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(text);
-    return true;
-  }
-  const helper = document.createElement("textarea");
-  helper.value = text;
-  helper.setAttribute("readonly", "");
-  helper.style.position = "fixed";
-  helper.style.opacity = "0";
-  document.body.appendChild(helper);
-  helper.select();
-  const ok = document.execCommand("copy");
-  document.body.removeChild(helper);
-  if (!ok) throw new Error("Copy failed");
-  return true;
-}
-
-function openActionModal(actionType) {
-  activeModalAction = actionType || "sponsor";
-  const connectModal = document.getElementById("connectModal");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalTemplate = document.getElementById("modalTemplate");
-  const copyBtnText = document.getElementById("copyBtnText");
-
-  if (modalTitle) modalTitle.textContent = getTitleForAction(activeModalAction, currentLang);
-  if (modalTemplate) modalTemplate.value = getTemplateForAction(activeModalAction, currentLang);
-  if (copyBtnText) copyBtnText.textContent = getDict(currentLang).copyEmail;
-  syncMailtoLink();
-
-  if (connectModal) {
-    connectModal.classList.add("open");
-  }
-}
-
-function closeActionModal() {
-  const connectModal = document.getElementById("connectModal");
-  if (connectModal) {
-    connectModal.classList.remove("open");
-  }
-}
-
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -830,7 +442,7 @@ function triggerScrollReveals() {
   });
 }
 
-document.addEventListener("click", async (e) => {
+document.addEventListener("click", (e) => {
   const target = e.target;
 
   if (target.closest("#themeToggleBtn")) {
@@ -861,12 +473,6 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  const tabBtn = target.closest(".tab-btn");
-  if (tabBtn) {
-    switchTab(tabBtn.getAttribute("data-tab"));
-    return;
-  }
-
   const expToggle = target.closest("#expDetailsToggle");
   if (expToggle) {
     const expDetailsBody = document.getElementById("expDetailsBody");
@@ -882,68 +488,20 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  const actionBtn = target.closest(".action-cta-btn");
-  if (actionBtn) {
-    openActionModal(actionBtn.getAttribute("data-action"));
-    return;
-  }
-
-  if (target.closest("#copyEmailBtn")) {
-    const modalEmailText = document.getElementById("modalEmailText");
-    const copyBtnText = document.getElementById("copyBtnText");
-    const emailToCopy = (modalEmailText && modalEmailText.textContent.trim()) || CONTACT_EMAIL;
-    const dict = getDict(currentLang);
-    try {
-      await copyTextToClipboard(emailToCopy);
-      if (copyBtnText) copyBtnText.textContent = dict.copied;
-      if (copyResetTimer) clearTimeout(copyResetTimer);
-      copyResetTimer = setTimeout(() => {
-        if (copyBtnText) copyBtnText.textContent = getDict(currentLang).copyEmail;
-      }, 2000);
-    } catch (err) {
-      if (modalEmailText) {
-        const range = document.createRange();
-        range.selectNodeContents(modalEmailText);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-    }
-    return;
-  }
-
-  if (target.closest("#closeModalBtn") || target.id === "connectModal") {
-    closeActionModal();
-    return;
-  }
-
   if (!target.closest("#langDropdownWrap")) {
     closeLangPopover();
-  }
-});
-
-document.addEventListener("input", (e) => {
-  if (e.target && e.target.id === "modalTemplate") {
-    syncMailtoLink();
   }
 });
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeLangPopover();
-    const connectModal = document.getElementById("connectModal");
-    if (connectModal && connectModal.classList.contains("open")) {
-      closeActionModal();
-    }
   }
 });
-
-window.addEventListener("resize", updateNavGlider);
 
 setLanguage(currentLang);
 setTheme(currentTheme);
 triggerScrollReveals();
-window.addEventListener("load", updateNavGlider);
 
 // Subtle 3D tilt interaction on cards for pointer devices
 document.querySelectorAll(".card-3d").forEach(card => {
